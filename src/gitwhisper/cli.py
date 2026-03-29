@@ -1,8 +1,10 @@
+import subprocess
+
 import httpx
 import typer
 
 from gitwhisper.config import ConfigError, load_config
-from gitwhisper.git import get_staged_diff
+from gitwhisper.git import get_staged_diff, run_commit
 from gitwhisper.llm import generate_commit_message
 
 app = typer.Typer(help="GitWhisper — AI-powered Conventional Commit messages")
@@ -34,4 +36,27 @@ def commit():
         typer.echo(f"LLM API error: {e.response.status_code} {e.response.text}", err=True)
         raise typer.Exit(code=1)
 
-    typer.echo(message)
+    typer.echo(f"\n{message}\n")
+
+    while True:
+        choice = typer.prompt("[y]es / [n]o / [e]dit").strip().lower()
+        if choice in ("y", "yes"):
+            try:
+                run_commit(message)
+            except subprocess.CalledProcessError as e:
+                typer.echo(f"Git commit failed: {e}", err=True)
+                raise typer.Exit(code=1)
+            typer.echo("Committed!")
+            return
+        elif choice in ("n", "no"):
+            typer.echo("Commit cancelled.")
+            return
+        elif choice in ("e", "edit"):
+            message = typer.prompt("Edit message", default=message)
+            try:
+                run_commit(message)
+            except subprocess.CalledProcessError as e:
+                typer.echo(f"Git commit failed: {e}", err=True)
+                raise typer.Exit(code=1)
+            typer.echo("Committed!")
+            return

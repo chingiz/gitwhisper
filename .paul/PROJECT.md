@@ -25,11 +25,9 @@ Developers can maintain high-quality, structured git histories without the cogni
 - [x] Conventional Commit formatting (feat, fix, docs, refactor, chore, etc.) — Phase 2
 - [x] Configuration file for API key and commit style preferences — Phase 2
 
+- [x] Interactive review: display message, prompt [y/n/e] (Yes/No/Edit) — Phase 3
+
 ### Active (In Progress)
-
-- [ ] Interactive review: display message, prompt [y/n/e] (Yes/No/Edit)
-
-### Planned (Next)
 
 - [ ] Loading spinner during AI call
 - [ ] Color-coded feat/fix tags in terminal output
@@ -89,8 +87,8 @@ Built as a developer productivity tool. The "magic moment" is: stage changes, ru
 |--------|--------|---------|--------|
 | Diff to commit message | < 5 seconds | ~2-3s with Gemini | On track |
 | Commit format accuracy | Correct Conventional Commit syntax | Verified | On track |
-| Interactive flow | y/n/e works reliably | - | Not started |
+| Interactive flow | y/n/e works reliably | Verified | On track |
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-03-29 after Phase 2*
+*Last updated: 2026-03-29 after Phase 3*

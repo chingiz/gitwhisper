@@ -5,18 +5,18 @@
 See: .paul/PROJECT.md (updated 2026-03-29)
 
 **Core value:** Developers can maintain high-quality, structured git histories without the cognitive overhead of manually summarizing complex diffs.
-**Current focus:** Phase 3 — The Loop (interactive review)
+**Current focus:** Phase 4 — Polish (spinner, colors, README)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 3 of 4 (The Loop)
+Phase: 4 of 4 (Polish)
 Plan: Not started
 Status: Ready to plan
-Last activity: 2026-03-29 — Phase 2 complete, transitioned to Phase 3
+Last activity: 2026-03-29 — Phase 3 complete, transitioned to Phase 4
 
 Progress:
-- Milestone: [█████░░░░░] 50%
+- Milestone: [███████░░░] 75%
 
 ## Loop Position
 
@@ -35,6 +35,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Python >=3.9 (not 3.10) | Phase 1 | System Python is 3.9.6 |
 | Gemini via OpenAI-compatible API | Phase 2 | Default LLM provider; httpx client |
 | gemini-2.5-flash as default model | Phase 2 | 2.0-flash quota exhausted on free tier |
+| typer.prompt for interactive flow | Phase 3 | Simple, pipeable, no curses dependency |
 
 ### Deferred Issues
 None.
@@ -45,8 +46,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Phase 2 complete, ready to plan Phase 3
-Next action: /paul:plan for Phase 3
+Stopped at: Phase 3 complete, ready to plan Phase 4
+Next action: /paul:plan for Phase 4
 Resume file: .paul/ROADMAP.md
 
 ---

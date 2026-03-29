@@ -12,3 +12,10 @@ def get_staged_diff() -> Optional[str]:
         check=True,
     )
     return result.stdout.strip() or None
+
+
+def run_commit(message: str) -> None:
+    subprocess.run(
+        ["git", "commit", "-m", message],
+        check=True,
+    )
