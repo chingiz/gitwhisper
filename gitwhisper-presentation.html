@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitWhisper — Internal Presentation</title>
+
+    <!-- Fonts: Archivo (display) + Nunito (body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (SWISS MODERN THEME)
+           Change these to change the whole look
+           =========================================== */
+        :root {
+            /* Colors */
+            --bg-primary: #ffffff;
+            --bg-alt: #f7f7f7;
+            --text-primary: #0a0a0a;
+            --text-secondary: #666666;
+            --accent: #ff3300;
+            --accent-light: rgba(255, 51, 0, 0.08);
+            --grid-color: #eee;
+
+            /* Typography — MUST use clamp() */
+            --font-display: 'Archivo', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+            --title-size: clamp(2.5rem, 7vw, 6rem);
+            --h2-size: clamp(1.5rem, 4vw, 3rem);
+            --h3-size: clamp(1rem, 2vw, 1.5rem);
+            --body-size: clamp(0.8rem, 1.3vw, 1.1rem);
+            --small-size: clamp(0.65rem, 0.9vw, 0.8rem);
+            --code-size: clamp(0.7rem, 1.1vw, 0.95rem);
+
+            /* Spacing — MUST use clamp() */
+            --slide-padding: clamp(2rem, 6vw, 6rem);
+            --content-gap: clamp(1rem, 2.5vw, 2.5rem);
+            --element-gap: clamp(0.5rem, 1.2vw, 1rem);
+
+            /* Animation */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.6s;
+        }
+
+        /* ===========================================
+           BASE STYLES
+           =========================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           =========================================== */
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+            padding: var(--slide-padding);
+        }
+        .card, .container, .content-box {
+            max-width: min(90vw, 1000px);
+            max-height: min(80vh, 700px);
+        }
+        .feature-list, .bullet-list {
+            gap: clamp(0.4rem, 1vh, 1rem);
+        }
+        .feature-list li, .bullet-list li {
+            font-size: var(--body-size);
+            line-height: 1.4;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+        }
+        img, .image-container {
+            max-width: 100%;
+            max-height: min(50vh, 400px);
+            object-fit: contain;
+        }
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+                --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+                --h2-size: clamp(1rem, 3vw, 1.75rem);
+            }
+        }
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+                --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+                --title-size: clamp(1.1rem, 4vw, 2rem);
+                --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+            }
+            .nav-dots, .keyboard-hint, .decorative { display: none; }
+        }
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.4rem, 2vw, 1rem);
+                --title-size: clamp(1rem, 3.5vw, 1.5rem);
+                --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+                --body-size: clamp(0.65rem, 1vw, 0.85rem);
+            }
+        }
+        @media (max-width: 600px) {
+            :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+            .grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        /* ===========================================
+           GLOBAL TYPOGRAPHY
+           =========================================== */
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            line-height: 0.95;
+        }
+
+        h1 { font-size: var(--title-size); }
+        h2 { font-size: var(--h2-size); }
+        h3 { font-size: var(--h3-size); }
+        p { font-size: var(--body-size); line-height: 1.65; color: var(--text-secondary); }
+
+        .accent { color: var(--accent); }
+
+        /* ===========================================
+           GRID LINES (Swiss signature)
+           =========================================== */
+        .grid-lines {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .grid-lines .v {
+            position: absolute;
+            width: 1px;
+            top: 0; bottom: 0;
+            background: var(--grid-color);
+        }
+        .grid-lines .h {
+            position: absolute;
+            height: 1px;
+            left: 0; right: 0;
+            background: var(--grid-color);
+        }
+
+        /* ===========================================
+           SLIDE-SPECIFIC LAYOUTS
+           =========================================== */
+
+        /* --- Slide number --- */
+        .slide-num {
+            font-family: var(--font-display);
+            font-size: var(--small-size);
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: var(--element-gap);
+        }
+
+        /* --- Title slide --- */
+        .title-slide .slide-content {
+            padding-left: clamp(2rem, 10vw, 10rem);
+        }
+        .title-slide h1 {
+            margin-bottom: clamp(0.5rem, 1.5vh, 1.5rem);
+        }
+        .title-slide .sub {
+            max-width: min(55vw, 500px);
+        }
+        .title-slide .meta {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            margin-top: clamp(1rem, 3vh, 3rem);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- Red block accent (decorative) --- */
+        .red-block {
+            position: absolute;
+            background: var(--accent);
+            z-index: 0;
+        }
+
+        /* --- Circle outline (decorative) --- */
+        .circle-outline {
+            position: absolute;
+            border: 2px solid var(--text-primary);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* --- Content slides --- */
+        .content-slide .slide-content {
+            padding-left: clamp(2rem, 10vw, 10rem);
+            padding-right: clamp(2rem, 10vw, 10rem);
+        }
+
+        .content-slide h2 {
+            margin-bottom: var(--content-gap);
+        }
+
+        /* --- Feature grid --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(0.8rem, 2vw, 2rem);
+            margin-top: var(--content-gap);
+        }
+        @media (max-width: 600px) {
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+        .feature-card {
+            padding: clamp(0.8rem, 1.5vw, 1.5rem);
+            border-left: 3px solid var(--accent);
+            background: var(--accent-light);
+        }
+        .feature-card h3 {
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 700;
+            margin-bottom: clamp(0.2rem, 0.5vh, 0.5rem);
+        }
+        .feature-card p {
+            font-size: var(--small-size);
+        }
+
+        /* --- Code block --- */
+        .code-block {
+            background: #0a0a0a;
+            color: #e8e8e8;
+            font-family: 'Courier New', monospace;
+            font-size: var(--code-size);
+            padding: clamp(1rem, 2vw, 2rem);
+            border-radius: 0;
+            border-left: 4px solid var(--accent);
+            line-height: 1.7;
+            max-width: min(80vw, 700px);
+            margin-top: var(--content-gap);
+            overflow: hidden;
+        }
+        .code-block .prompt { color: #ff3300; }
+        .code-block .output { color: #4ec9b0; }
+        .code-block .dim { color: #666; }
+
+        /* --- Bullet list --- */
+        .swiss-list {
+            list-style: none;
+            margin-top: var(--content-gap);
+        }
+        .swiss-list li {
+            font-size: var(--body-size);
+            padding: clamp(0.4rem, 0.8vh, 0.8rem) 0;
+            border-bottom: 1px solid var(--grid-color);
+            display: flex;
+            align-items: baseline;
+            gap: clamp(0.5rem, 1vw, 1rem);
+        }
+        .swiss-list li:first-child {
+            border-top: 1px solid var(--grid-color);
+        }
+        .swiss-list .num {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: var(--small-size);
+            color: var(--accent);
+            min-width: 2em;
+        }
+
+        /* --- Two-column layout --- */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 4vw, 5rem);
+            margin-top: var(--content-gap);
+        }
+        @media (max-width: 700px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        /* --- Provider table --- */
+        .provider-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(0.5rem, 1vw, 1rem);
+            margin-top: var(--content-gap);
+        }
+        @media (max-width: 700px) {
+            .provider-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .provider-card {
+            text-align: center;
+            padding: clamp(0.8rem, 1.5vw, 1.5rem);
+            border: 1px solid var(--grid-color);
+        }
+        .provider-card .name {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: var(--h3-size);
+            text-transform: uppercase;
+        }
+        .provider-card .name.active { color: var(--accent); }
+        .provider-card .detail {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            margin-top: clamp(0.2rem, 0.4vh, 0.4rem);
+        }
+
+        /* --- End slide --- */
+        .end-slide .slide-content {
+            align-items: center;
+            text-align: center;
+        }
+        .end-slide h2 {
+            margin-bottom: clamp(0.5rem, 1.5vh, 1.5rem);
+        }
+        .end-slide .command {
+            font-family: 'Courier New', monospace;
+            font-size: var(--h3-size);
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: clamp(0.5rem, 1vw, 1rem) clamp(1rem, 2vw, 2rem);
+            margin-top: var(--content-gap);
+        }
+
+        /* ===========================================
+           ANIMATIONS (Calm / Minimal approach)
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal:nth-child(1) { transition-delay: 0.05s; }
+        .reveal:nth-child(2) { transition-delay: 0.15s; }
+        .reveal:nth-child(3) { transition-delay: 0.25s; }
+        .reveal:nth-child(4) { transition-delay: 0.35s; }
+        .reveal:nth-child(5) { transition-delay: 0.45s; }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+        .slide.visible .reveal-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Geometric shape entrances */
+        .shape-in {
+            transform: scale(0);
+            transition: transform 0.5s var(--ease-out-expo);
+        }
+        .slide.visible .shape-in {
+            transform: scale(1);
+        }
+
+        /* ===========================================
+           PROGRESS BAR
+           =========================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: var(--accent);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* ===========================================
+           NAVIGATION DOTS
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.8rem, 1.5vw, 1.5rem);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(6px, 0.8vh, 10px);
+            z-index: 9998;
+        }
+        .nav-dot {
+            width: clamp(6px, 0.6vw, 8px);
+            height: clamp(6px, 0.6vw, 8px);
+            background: var(--grid-color);
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            padding: 0;
+        }
+        .nav-dot.active {
+            background: var(--accent);
+            transform: scale(1.4);
+        }
+
+        /* ===========================================
+           INLINE EDITING
+           =========================================== */
+        .edit-hotzone {
+            position: fixed;
+            top: 0; left: 0;
+            width: 80px; height: 80px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+        .edit-toggle {
+            position: fixed;
+            top: clamp(0.5rem, 1vw, 1rem);
+            left: clamp(0.5rem, 1vw, 1rem);
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: clamp(28px, 3vw, 36px);
+            height: clamp(28px, 3vw, 36px);
+            font-size: clamp(0.7rem, 1vw, 0.9rem);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .edit-toggle.show,
+        .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .editing-active [contenteditable="true"] {
+            outline: 2px dashed var(--accent);
+            outline-offset: 4px;
+            cursor: text;
+        }
+        .edit-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            font-family: var(--font-body);
+            font-size: var(--small-size);
+            padding: clamp(0.4rem, 0.8vh, 0.6rem) var(--slide-padding);
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10002;
+        }
+        .edit-bar.show { display: flex; }
+        .edit-bar button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: clamp(0.2rem, 0.4vh, 0.3rem) clamp(0.5rem, 1vw, 0.8rem);
+            font-size: var(--small-size);
+            cursor: pointer;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigation dots -->
+<nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+
+<!-- Edit controls -->
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">&#9998;</button>
+<div class="edit-bar" id="editBar">
+    <span>Edit Mode — click text to edit | Ctrl+S to save</span>
+    <button onclick="editor.exportFile()">Export HTML</button>
+</div>
+
+<!-- ===========================================
+     SLIDE 1: TITLE
+     =========================================== -->
+<section class="slide title-slide">
+    <div class="grid-lines decorative">
+        <div class="v" style="left:8%"></div>
+        <div class="v" style="left:50%"></div>
+        <div class="v" style="left:92%"></div>
+        <div class="h" style="top:12%"></div>
+        <div class="h" style="top:88%"></div>
+    </div>
+    <div class="red-block shape-in" style="right:8%;top:12%;width:clamp(80px,12vw,180px);height:clamp(80px,12vw,180px)"></div>
+    <div class="circle-outline shape-in" style="right:calc(8% + clamp(50px,7vw,100px));bottom:18%;width:clamp(50px,7vw,100px);height:clamp(50px,7vw,100px);transition-delay:0.2s"></div>
+    <div class="slide-content">
+        <div class="slide-num reveal">01</div>
+        <h1 class="reveal">Git<span class="accent">Whisper</span></h1>
+        <p class="sub reveal">AI-powered Conventional Commit messages from your staged diffs, in seconds.</p>
+        <p class="meta reveal">Internal Presentation &mdash; 2026</p>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 2: THE PROBLEM
+     =========================================== -->
+<section class="slide content-slide">
+    <div class="grid-lines decorative">
+        <div class="v" style="left:8%"></div>
+        <div class="v" style="left:92%"></div>
+        <div class="h" style="top:12%"></div>
+        <div class="h" style="top:88%"></div>
+    </div>
+    <div class="slide-content">
+        <div class="slide-num reveal">02</div>
+        <h2 class="reveal">The <span class="accent">Problem</span></h2>
+        <ul class="swiss-list reveal-up" style="transition-delay:0.2s">
+            <li><span class="num">01</span>Writing good commit messages takes mental energy you'd rather spend coding</li>
+            <li><span class="num">02</span>Teams struggle with inconsistent commit history formats</li>
+            <li><span class="num">03</span>Conventional Commits are powerful but tedious to write manually</li>
+            <li><span class="num">04</span>Messy git logs make debugging and auditing painful</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 3: THE SOLUTION
+     =========================================== -->
+<section class="slide content-slide">
+    <div class="grid-lines decorative">
+        <div class="v" style="left:8%"></div>
+        <div class="v" style="left:92%"></div>
+        <div class="h" style="top:12%"></div>
+        <div class="h" style="top:88%"></div>
+    </div>
+    <div class="red-block shape-in" style="left:0;top:0;width:clamp(4px,0.5vw,6px);height:clamp(100px,20vh,200px)"></div>
+    <div class="slide-content">
+        <div class="slide-num reveal">03</div>
+        <h2 class="reveal"><span class="accent">GitWhisper</span> reads your diff<br>and writes the message</h2>
+        <p class="reveal" style="max-width:min(60vw,550px);margin-top:var(--content-gap)">A lightweight CLI that analyzes staged changes using Gemini AI and generates structured Conventional Commit messages with an interactive review flow.</p>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 4: MAGIC MOMENT (CODE DEMO)
+     =========================================== -->
+<section class="slide content-slide">
+    <div class="grid-lines decorative">
+        <div class="v" style="left:8%"></div>
+        <div class="v" style="left:92%"></div>
+        <div class="h" style="top:12%"></div>
+        <div class="h" style="top:88%"></div>
+    </div>
+    <div class="slide-content">
+        <div class="slide-num reveal">04</div>
+        <h2 class="reveal">The Magic <span class="accent">Moment</span></h2>
+        <div class="code-block reveal-up" style="transition-delay:0.2s">
+            <span class="prompt">$</span> git add .<br>
+            <span class="prompt">$</span> gw commit<br>
+            <span class="dim">&#x283B; Generating commit message...</span><br>
+            <br>
+            <span class="output">feat(auth): add logout functionality and update session validation</span><br>
+            <br>
+            [y]es / [n]o / [e]dit: <span class="output">y</span><br>
+            Committed!
+        </div>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 5: CORE FEATURES
+     =========================================== -->
+<section class="slide content-slide">
+    <div class="grid-lines decorative">
+        <div class="v" style="left:8%"></div>
+        <div class="v" style="left:50%"></div>
+        <div class="v" style="left:92%"></div>
+        <div class="h" style="top:12%"></div>
+        <div class="h" style="top:88%"></div>
+    </div>
+    <div class="slide-content">
+        <div class="slide-num reveal">05</div>
+        <h2 class="reveal">Core <span class="accent">Features</span></h2>
+        <div class="feature-grid">
+            <div class="feature-card reveal-up" style="transition-delay:0.15s">
+                <h3>Diff Extraction</h3>
+                <p>Captures staged changes via git diff --cached automatically</p>
+            </div>
+            <div class="feature-card reveal-up" style="transition-delay:0.25s">
+                <h3>AI Summarization</h3>
+                <p>Gemini analyzes your diff and generates a senior-level message</p>
+            </div>
+            <div class="feature-card reveal-up" style="transition-delay:0.35s">
+                <h3>Conventional Commits</h3>
+                <p>Auto-categorized as feat, fix, docs, refactor, chore, and more</p>
+            </div>
+            <div class="feature-card reveal-up" style="transition-delay:0.45s">
+                <h3>Interactive Review</h3>
+                <p>Yes / No / Edit flow with inline editing before commit</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 6: ARCHITECTURE
+     =========================================== -->
+<section class="slide content-slide">
+    <div class="grid-lines decorative">
+        <div class="v" style="left:8%"></div>
+        <div class="v" style="left:92%"></div>
+        <div class="h" style="top:12%"></div>
+        <div class="h" style="top:88%"></div>
+    </div>
+    <div class="slide-content">
+        <div class="slide-num reveal">06</div>
+        <h2 class="reveal">How It <span class="accent">Works</span></h2>
+        <div class="two-col">
+            <ul class="swiss-list reveal-up" style="transition-delay:0.15s">
+                <li><span class="num">01</span><strong>git.py</strong> &mdash; captures diff, executes commit</li>
+                <li><span class="num">02</span><strong>config.py</strong> &mdash; loads API key from file or env</li>
+                <li><span class="num">03</span><strong>llm.py</strong> &mdash; sends diff to Gemini API</li>
+                <li><span class="num">04</span><strong>cli.py</strong> &mdash; orchestrates the entire flow</li>
+            </ul>
+            <div class="reveal-up" style="transition-delay:0.3s">
+                <p style="margin-bottom:var(--element-gap)"><strong>215 lines</strong> of Python across 4 modules</p>
+                <p style="margin-bottom:var(--element-gap)"><strong>3 dependencies:</strong> Typer, httpx, tomli</p>
+                <p><strong>Zero config needed</strong> &mdash; just set an API key</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 7: PROVIDERS
+     =========================================== -->
+<section class="slide content-slide">
+    <div class="grid-lines decorative">
+        <div class="v" style="left:8%"></div>
+        <div class="v" style="left:92%"></div>
+        <div class="h" style="top:12%"></div>
+        <div class="h" style="top:88%"></div>
+    </div>
+    <div class="circle-outline shape-in" style="left:5%;bottom:15%;width:clamp(40px,5vw,70px);height:clamp(40px,5vw,70px)"></div>
+    <div class="slide-content">
+        <div class="slide-num reveal">07</div>
+        <h2 class="reveal">Provider <span class="accent">Agnostic</span></h2>
+        <div class="provider-grid">
+            <div class="provider-card reveal-up" style="transition-delay:0.1s">
+                <div class="name active">Gemini</div>
+                <div class="detail">Default provider</div>
+            </div>
+            <div class="provider-card reveal-up" style="transition-delay:0.2s">
+                <div class="name">OpenAI</div>
+                <div class="detail">GPT-4o-mini</div>
+            </div>
+            <div class="provider-card reveal-up" style="transition-delay:0.3s">
+                <div class="name">Groq</div>
+                <div class="detail">Llama 3.1</div>
+            </div>
+            <div class="provider-card reveal-up" style="transition-delay:0.4s">
+                <div class="name">Ollama</div>
+                <div class="detail">Local / private</div>
+            </div>
+        </div>
+        <p class="reveal-up" style="margin-top:var(--content-gap);transition-delay:0.5s">All via OpenAI-compatible API. Switch providers by changing one config value.</p>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 8: CLOSING
+     =========================================== -->
+<section class="slide end-slide">
+    <div class="grid-lines decorative">
+        <div class="v" style="left:8%"></div>
+        <div class="v" style="left:50%"></div>
+        <div class="v" style="left:92%"></div>
+        <div class="h" style="top:12%"></div>
+        <div class="h" style="top:88%"></div>
+    </div>
+    <div class="red-block shape-in" style="left:8%;top:12%;width:clamp(60px,8vw,120px);height:clamp(60px,8vw,120px)"></div>
+    <div class="red-block shape-in" style="right:8%;bottom:12%;width:clamp(40px,5vw,80px);height:clamp(40px,5vw,80px);transition-delay:0.1s"></div>
+    <div class="slide-content">
+        <div class="slide-num reveal">08</div>
+        <h2 class="reveal">Try It <span class="accent">Now</span></h2>
+        <p class="reveal">pip install &mdash; set your API key &mdash; start whispering</p>
+        <div class="command reveal-up" style="transition-delay:0.3s">gw commit</div>
+    </div>
+</section>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.currentSlide = 0;
+        this.isScrolling = false;
+        this.setupIntersectionObserver();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupWheelNav();
+        this.setupProgressBar();
+        this.setupNavDots();
+    }
+
+    setupIntersectionObserver() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const index = Array.from(this.slides).indexOf(entry.target);
+                    if (index !== -1) {
+                        this.currentSlide = index;
+                        this.updateNavDots();
+                        this.updateProgressBar();
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        this.slides.forEach(slide => observer.observe(slide));
+    }
+
+    goTo(index) {
+        if (index >= 0 && index < this.slides.length) {
+            this.slides[index].scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            if (e.target.getAttribute('contenteditable')) return;
+            switch(e.key) {
+                case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+                    e.preventDefault();
+                    this.goTo(this.currentSlide + 1);
+                    break;
+                case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+                    e.preventDefault();
+                    this.goTo(this.currentSlide - 1);
+                    break;
+                case 'Home':
+                    e.preventDefault();
+                    this.goTo(0);
+                    break;
+                case 'End':
+                    e.preventDefault();
+                    this.goTo(this.slides.length - 1);
+                    break;
+            }
+        });
+    }
+
+    setupTouchNav() {
+        let startY = 0;
+        document.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const diff = startY - e.changedTouches[0].clientY;
+            if (Math.abs(diff) > 50) {
+                this.goTo(this.currentSlide + (diff > 0 ? 1 : -1));
+            }
+        }, { passive: true });
+    }
+
+    setupWheelNav() {
+        let timeout;
+        document.addEventListener('wheel', (e) => {
+            if (this.isScrolling) return;
+            this.isScrolling = true;
+            clearTimeout(timeout);
+            timeout = setTimeout(() => { this.isScrolling = false; }, 800);
+        }, { passive: true });
+    }
+
+    setupProgressBar() {
+        this.progressBar = document.getElementById('progressBar');
+        this.updateProgressBar();
+    }
+
+    updateProgressBar() {
+        const progress = ((this.currentSlide + 1) / this.slides.length) * 100;
+        if (this.progressBar) this.progressBar.style.width = progress + '%';
+    }
+
+    setupNavDots() {
+        const nav = document.getElementById('navDots');
+        if (!nav) return;
+        this.slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+            dot.addEventListener('click', () => this.goTo(i));
+            nav.appendChild(dot);
+        });
+        this.dots = nav.querySelectorAll('.nav-dot');
+    }
+
+    updateNavDots() {
+        if (!this.dots) return;
+        this.dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === this.currentSlide);
+        });
+    }
+}
+
+/* ===========================================
+   INLINE EDITOR
+   =========================================== */
+class InlineEditor {
+    constructor() {
+        this.isActive = false;
+        this.editableSelectors = 'h1, h2, h3, p, li, .code-block, .detail, .name, .meta, .sub, .command';
+        this.setupHotzone();
+        this.setupKeyboard();
+        this.loadSaved();
+    }
+
+    setupHotzone() {
+        const hotzone = document.getElementById('editHotzone');
+        const toggle = document.getElementById('editToggle');
+        let hideTimeout = null;
+
+        hotzone.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            toggle.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!this.isActive) toggle.classList.remove('show');
+            }, 400);
+        });
+        toggle.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); });
+        toggle.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!this.isActive) toggle.classList.remove('show');
+            }, 400);
+        });
+        toggle.addEventListener('click', () => this.toggleEditMode());
+        hotzone.addEventListener('click', () => this.toggleEditMode());
+    }
+
+    setupKeyboard() {
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) {
+                this.toggleEditMode();
+            }
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                this.save();
+            }
+        });
+    }
+
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        const toggle = document.getElementById('editToggle');
+        const bar = document.getElementById('editBar');
+
+        if (this.isActive) {
+            document.body.classList.add('editing-active');
+            toggle.classList.add('active');
+            bar.classList.add('show');
+            document.querySelectorAll(this.editableSelectors).forEach(el => {
+                if (el.closest('.edit-bar') || el.closest('.nav-dots')) return;
+                el.setAttribute('contenteditable', 'true');
+            });
+        } else {
+            document.body.classList.remove('editing-active');
+            toggle.classList.remove('active');
+            bar.classList.remove('show');
+            document.querySelectorAll('[contenteditable]').forEach(el => {
+                el.removeAttribute('contenteditable');
+            });
+            this.save();
+        }
+    }
+
+    save() {
+        const data = {};
+        document.querySelectorAll('.slide').forEach((slide, i) => {
+            data['slide-' + i] = slide.innerHTML;
+        });
+        localStorage.setItem('gitwhisper-pres', JSON.stringify(data));
+    }
+
+    loadSaved() {
+        const raw = localStorage.getItem('gitwhisper-pres');
+        if (!raw) return;
+        try {
+            const data = JSON.parse(raw);
+            document.querySelectorAll('.slide').forEach((slide, i) => {
+                if (data['slide-' + i]) slide.innerHTML = data['slide-' + i];
+            });
+        } catch(e) {}
+    }
+
+    exportFile() {
+        this.save();
+        const html = document.documentElement.outerHTML;
+        const blob = new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'gitwhisper-presentation.html';
+        a.click();
+    }
+}
+
+const presentation = new SlidePresentation();
+const editor = new InlineEditor();
+</script>
+</body>
+</html>

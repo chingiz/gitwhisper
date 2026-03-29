@@ -22,7 +22,7 @@ gw commit
 2. Run `gw commit`
 3. GitWhisper analyzes the diff and generates a Conventional Commit message
 4. Review the suggestion: **[y]es** / **[n]o** / **[e]dit**
-5. Hit `y` and you're done
+5. Hit `y` and you're done.
 
 ```
 $ gw commit
