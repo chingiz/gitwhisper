@@ -21,18 +21,18 @@ Developers can maintain high-quality, structured git histories without the cogni
 ### Validated (Shipped)
 
 - [x] Automatic diff extraction via `git diff --cached` — Phase 1
+- [x] Context-aware AI summarization via LLM API — Phase 2
+- [x] Conventional Commit formatting (feat, fix, docs, refactor, chore, etc.) — Phase 2
+- [x] Configuration file for API key and commit style preferences — Phase 2
 
 ### Active (In Progress)
 
-- [ ] Context-aware AI summarization via LLM API
-- [ ] Conventional Commit formatting (feat, fix, docs, refactor, chore, etc.)
 - [ ] Interactive review: display message, prompt [y/n/e] (Yes/No/Edit)
 
 ### Planned (Next)
 
 - [ ] Loading spinner during AI call
 - [ ] Color-coded feat/fix tags in terminal output
-- [ ] Configuration file for API key and commit style preferences
 
 ### Out of Scope
 
@@ -58,8 +58,8 @@ Built as a developer productivity tool. The "magic moment" is: stage changes, ru
 
 **Technical Context:**
 - CLI tool: Python 3.9+ with Typer
-- LLM API integration (Groq, OpenAI GPT-4o-mini, or local Ollama)
-- Simple config via `.env` or config file
+- LLM: Gemini (default) via OpenAI-compatible API; supports OpenAI, Groq, Ollama
+- Config: ~/.config/gitwhisper/config.toml or env vars
 
 ## Constraints
 
@@ -80,15 +80,17 @@ Built as a developer productivity tool. The "magic moment" is: stage changes, ru
 | Conventional Commits format | Industry standard; searchable and automatable | 2026-03-29 | Active |
 | Python + Typer | Developer familiarity; rich CLI features built-in | 2026-03-29 | Active |
 | Python >=3.9 | System Python is 3.9.6; future annotations for type hints | 2026-03-29 | Active |
+| Gemini via OpenAI-compatible API | Provider-agnostic; user can switch via base_url | 2026-03-29 | Active |
+| httpx for HTTP client | Lightweight; no heavy SDK dependency | 2026-03-29 | Active |
 
 ## Success Metrics
 
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
-| Diff to commit message | < 5 seconds | - | Not started |
-| Commit format accuracy | Correct Conventional Commit syntax | - | Not started |
+| Diff to commit message | < 5 seconds | ~2-3s with Gemini | On track |
+| Commit format accuracy | Correct Conventional Commit syntax | Verified | On track |
 | Interactive flow | y/n/e works reliably | - | Not started |
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-03-29 after Phase 1*
+*Last updated: 2026-03-29 after Phase 2*

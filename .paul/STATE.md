@@ -5,18 +5,18 @@
 See: .paul/PROJECT.md (updated 2026-03-29)
 
 **Core value:** Developers can maintain high-quality, structured git histories without the cognitive overhead of manually summarizing complex diffs.
-**Current focus:** Phase 2 — The Brain (LLM integration)
+**Current focus:** Phase 3 — The Loop (interactive review)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 4 (The Brain)
+Phase: 3 of 4 (The Loop)
 Plan: Not started
 Status: Ready to plan
-Last activity: 2026-03-29 — Phase 1 complete, transitioned to Phase 2
+Last activity: 2026-03-29 — Phase 2 complete, transitioned to Phase 3
 
 Progress:
-- Milestone: [██░░░░░░░░] 25%
+- Milestone: [█████░░░░░] 50%
 
 ## Loop Position
 
@@ -33,9 +33,11 @@ PLAN ──▶ APPLY ──▶ UNIFY
 |----------|-------|--------|
 | Python + Typer for CLI | Phase 1 | Stack choice for entire project |
 | Python >=3.9 (not 3.10) | Phase 1 | System Python is 3.9.6 |
+| Gemini via OpenAI-compatible API | Phase 2 | Default LLM provider; httpx client |
+| gemini-2.5-flash as default model | Phase 2 | 2.0-flash quota exhausted on free tier |
 
 ### Deferred Issues
-None yet.
+None.
 
 ### Blockers/Concerns
 None.
@@ -43,8 +45,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Phase 1 complete, ready to plan Phase 2
-Next action: /paul:plan for Phase 2
+Stopped at: Phase 2 complete, ready to plan Phase 3
+Next action: /paul:plan for Phase 3
 Resume file: .paul/ROADMAP.md
 
 ---

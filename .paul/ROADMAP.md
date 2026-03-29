@@ -8,14 +8,14 @@ GitWhisper goes from zero to a demo-ready CLI tool that turns staged git diffs i
 
 **v0.1 Initial Release** (v0.1.0)
 Status: In progress
-Phases: 1 of 4 complete
+Phases: 2 of 4 complete
 
 ## Phases
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Plumbing | 1 | Complete | 2026-03-29 |
-| 2 | The Brain | 1 | Not started | - |
+| 2 | The Brain | 1 | Complete | 2026-03-29 |
 | 3 | The Loop | 1 | Not started | - |
 | 4 | Polish | 1 | Not started | - |
 
@@ -49,7 +49,7 @@ Phases: 1 of 4 complete
 - Config file for API key and model settings
 
 **Plans:**
-- [ ] 02-01: LLM integration + config + system prompt
+- [x] 02-01: LLM integration + config + system prompt
 
 ### Phase 3: The Loop
 
@@ -83,4 +83,4 @@ Phases: 1 of 4 complete
 
 ---
 *Roadmap created: 2026-03-29*
-*Last updated: 2026-03-29 — Phase 1 complete*
+*Last updated: 2026-03-29 — Phase 2 complete*
