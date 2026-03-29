@@ -13,7 +13,7 @@ Developers can maintain high-quality, structured git histories without the cogni
 | Attribute | Value |
 |-----------|-------|
 | Version | 0.1.0 |
-| Status | Prototype |
+| Status | MVP |
 | Last Updated | 2026-03-29 |
 
 ## Requirements
@@ -26,11 +26,8 @@ Developers can maintain high-quality, structured git histories without the cogni
 - [x] Configuration file for API key and commit style preferences — Phase 2
 
 - [x] Interactive review: display message, prompt [y/n/e] (Yes/No/Edit) — Phase 3
-
-### Active (In Progress)
-
-- [ ] Loading spinner during AI call
-- [ ] Color-coded feat/fix tags in terminal output
+- [x] Loading spinner during AI call — Phase 4
+- [x] Color-coded feat/fix tags in terminal output — Phase 4
 
 ### Out of Scope
 
@@ -91,4 +88,4 @@ Built as a developer productivity tool. The "magic moment" is: stage changes, ru
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-03-29 after Phase 3*
+*Last updated: 2026-03-29 after Phase 4 — v0.1 MVP complete*

@@ -7,8 +7,8 @@ GitWhisper goes from zero to a demo-ready CLI tool that turns staged git diffs i
 ## Current Milestone
 
 **v0.1 Initial Release** (v0.1.0)
-Status: In progress
-Phases: 3 of 4 complete
+Status: Complete
+Phases: 4 of 4 complete
 
 ## Phases
 
@@ -17,7 +17,7 @@ Phases: 3 of 4 complete
 | 1 | Plumbing | 1 | Complete | 2026-03-29 |
 | 2 | The Brain | 1 | Complete | 2026-03-29 |
 | 3 | The Loop | 1 | Complete | 2026-03-29 |
-| 4 | Polish | 1 | Not started | - |
+| 4 | Polish | 1 | Complete | 2026-03-29 |
 
 ## Phase Details
 
@@ -79,8 +79,8 @@ Phases: 3 of 4 complete
 - README with usage instructions
 
 **Plans:**
-- [ ] 04-01: Spinner + colors + README
+- [x] 04-01: Spinner + colors + README
 
 ---
 *Roadmap created: 2026-03-29*
-*Last updated: 2026-03-29 — Phase 3 complete*
+*Last updated: 2026-03-29 — v0.1 Milestone complete*
